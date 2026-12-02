@@ -1,88 +1,54 @@
-# 🏥 Hospital Control — Sistema de Gestão de Agendamentos
+# Agenda Hospital
 
-O **Hospital Control** é uma aplicação completa para gestão de agendas hospitalares, desenvolvida para resolver problemas de conflitos de horários e organizar o fluxo de pacientes e médicos. O projeto utiliza uma **arquitetura modular**, separando a lógica de banco de dados, regras de negócio e interface do usuário.
+Sistema de agendamento de consultas para hospital ou clínica. Cadastra pacientes e
+médicos e marca consultas sem deixar o mesmo médico com dois pacientes no mesmo horário.
 
----
+Feito em Python, com interface em Streamlit e banco SQLite.
 
-## 🚀 Funcionalidades Principais
+## O que ele faz
 
-- **Gestão de Pacientes:** Cadastro completo com validação de CPF único.
-- **Corpo Clínico:** Gerenciamento de médicos e suas respectivas especialidades.
-- **Agendamento Inteligente:**
-  - Verificação em tempo real de conflitos (impede dois agendamentos para o mesmo médico no mesmo horário).
-  - Interface intuitiva com busca por CPF.
-- **Painel Administrativo (Dashboard):** Visualização de métricas diárias e agenda completa.
-- **Cancelamento Seguro:** Sistema de *Soft Delete* que altera o status da consulta sem perder o histórico do banco de dados.
+- **Pacientes:** cadastro com nome, CPF e telefone. Não aceita CPF repetido.
+- **Médicos:** lista do corpo clínico com a especialidade de cada um.
+- **Agendamento:** busca o paciente pelo CPF, escolhe médico, data e hora. Se o horário já estiver ocupado, o sistema avisa e não marca.
+- **Agenda do dia:** mostra as consultas de uma data e o resumo na tela inicial.
+- **Cancelamento:** a consulta cancelada continua no histórico, só muda de status.
 
----
+## Como rodar
 
-## 🛠️ Tecnologias Utilizadas
-
-| Camada | Tecnologia |
-|---|---|
-| Linguagem | Python 3.11+ |
-| Interface Web | [Streamlit](https://streamlit.io/) |
-| Banco de Dados | SQLite (com caminhos absolutos para maior portabilidade) |
-| Manipulação de Dados | Pandas |
-
----
-
-## 📂 Estrutura do Projeto
-
-```
-agenda-hospital/
-├── app.py              # Interface visual e fluxo de navegação (Streamlit)
-├── crud.py             # Lógica de negócio (Create, Read, Update, Delete)
-├── database.py         # Configuração e conexão com SQLite
-├── popular_banco.py    # Script de semente (Seed) para testes rápidos
-└── requirements.txt    # Dependências do projeto
-```
-
----
-
-## 🔧 Como Executar
-
-### 1. Clone o repositório
+Precisa do Python 3.11 ou mais novo.
 
 ```bash
-git clone https://github.com/SEU_USUARIO/agenda-hospital.git
+git clone https://github.com/jheck-lk/agenda-hospital.git
 cd agenda-hospital
-```
-
-### 2. Instale as dependências
-
-```bash
 pip install -r requirements.txt
-```
-
-### 3. Prepare o Banco de Dados
-
-Execute o script para criar as tabelas e popular com médicos fictícios:
-
-```bash
-python popular_banco.py
-```
-
-### 4. Inicie a Aplicação
-
-```bash
+python popular_banco.py   # cria o banco e cadastra médicos de exemplo
 streamlit run app.py
 ```
 
----
+O banco (`hospital.db`) é criado sozinho na primeira vez e não vai para o GitHub.
 
-## 🧠 Decisões Técnicas
+## Como está organizado
 
-> Destaques para recrutadores
+| Arquivo | Para que serve |
+|---|---|
+| `app.py` | Telas e navegação (Streamlit) |
+| `crud.py` | Regras: cadastrar, buscar, agendar, cancelar, remarcar |
+| `database.py` | Cria as tabelas e abre a conexão com o SQLite |
+| `popular_banco.py` | Cadastra médicos de exemplo para testar |
 
-- **Caminhos Absolutos:** Implementada lógica no `database.py` para localizar o arquivo `.db` via `os.path.abspath`, evitando erros de "banco não encontrado" comuns em diferentes ambientes de execução.
+A interface fica separada das regras e do banco. Dá para trocar o Streamlit por uma
+API (FastAPI, por exemplo) sem mexer em `crud.py` nem em `database.py`.
 
-- **Integridade de Dados:** O sistema utiliza **chaves estrangeiras (Foreign Keys)** para garantir que consultas só existam vinculadas a médicos e pacientes reais.
+## Decisões
 
-- **Arquitetura Limpa:** A separação em módulos facilita a manutenção e permite que a interface seja trocada (ex: por uma API FastAPI) sem alterar a lógica de banco de dados.
+- **Conflito de horário:** antes de agendar ou remarcar, o sistema confere se o médico já tem consulta ativa naquele horário.
+- **Chaves estrangeiras:** toda consulta aponta para um paciente e um médico que existem.
+- **Caminho do banco:** o `database.py` acha o arquivo pelo caminho da própria pasta, então funciona de qualquer lugar de onde o app for aberto.
 
----
+## Autor
 
-## 👨‍💻 Autor
+Diogo Alves ([@jheck-lk](https://github.com/jheck-lk))
 
-Desenvolvido por **Jheck** — Estudante de Desenvolvimento de Sistemas e entusiasta de Automação/Hardware.
+## Licença
+
+MIT. Veja [LICENSE](LICENSE).

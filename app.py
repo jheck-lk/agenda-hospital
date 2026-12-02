@@ -7,7 +7,7 @@ import crud
 # Inicializa o banco
 database.criar_banco()
 
-st.set_page_config(page_title="Hospital Pro", layout="wide", page_icon="🏥")
+st.set_page_config(page_title="Agenda Hospital", layout="wide", page_icon="🏥")
 
 # Menu de Abas (Organização por abas)
 tab_home, tab_agendar, tab_agenda_total, tab_pacientes, tab_medicos = st.tabs([

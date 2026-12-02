@@ -5,3 +5,4 @@ venv/
 
 # O banco é criado sozinho na primeira vez que o app roda
 *.db
+.pytest_cache/

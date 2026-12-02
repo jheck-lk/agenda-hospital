@@ -1,13 +1,19 @@
 import sqlite3
 import os
 
-# Define o caminho absoluto para o banco de dados
+# Caminho padrão do banco: hospital.db na pasta do projeto
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "hospital.db")
+DB_PATH_PADRAO = os.path.join(BASE_DIR, "hospital.db")
+
+
+def caminho_banco():
+    """Usa a variável de ambiente AGENDA_DB se existir (útil nos testes)."""
+    return os.environ.get("AGENDA_DB", DB_PATH_PADRAO)
+
 
 def conectar():
-    """Retorna uma conexão com o banco de dados usando o caminho absoluto."""
-    return sqlite3.connect(DB_PATH)
+    """Retorna uma conexão com o banco de dados."""
+    return sqlite3.connect(caminho_banco())
 
 def criar_banco():
     """Cria o arquivo de banco de dados e todas as tabelas necessárias."""
@@ -48,7 +54,7 @@ def criar_banco():
 
     conn.commit()
     conn.close()
-    print(f"Banco de dados verificado/criado em: {DB_PATH}")
+    print(f"Banco de dados verificado/criado em: {caminho_banco()}")
 
 if __name__ == "__main__":
     criar_banco()
